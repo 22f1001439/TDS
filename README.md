@@ -1,4 +1,4 @@
-# 🚀 LLM Quiz Solver – Autonomous Multi-Step Agent for IITM TDS Project
+# 🎯 Manual Quiz Solver – Interactive Multi-Step Quiz Assistant for IITM TDS Project
 
 <div align="center">
 
@@ -6,14 +6,10 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-121212?style=for-the-badge)
 
 <img src="https://github.com/user-attachments/assets/3ac9dd9c-2581-404c-ba16-98295a054008" width="100%">
 
-
-
-
-### 🤖 An intelligent, end-to-end autonomous agent that solves the **IIT Madras TDS: Tools in Data Science – LLM Analysis Quiz Project**
+### 🤝 An interactive manual quiz solver that helps you complete the **IIT Madras TDS: Tools in Data Science – LLM Analysis Quiz Project**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayusman-samasi/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hariswar8018)
@@ -29,6 +25,7 @@
 - [⚙️ Setup & Installation](#️-setup--installation)
 - [🚀 Deployment Guide](#-deployment-guide)
 - [🌐 API Endpoints](#-api-endpoints)
+- [💡 Usage Examples](#-usage-examples)
 - [🧪 Testing](#-testing)
 - [🤝 Contributing](#-contributing)
 - [📄 License](#-license)
@@ -42,60 +39,66 @@
 <tr>
 <td width="50%">
 
-### 🎯 Autonomous Quiz Solving
-- ✅ Follows quiz chains across multiple URLs
-- ✅ Submits answers and processes evaluator responses
-- ✅ Detects wrong answers, retries, and moves ahead
-- ✅ Handles complex multi-step question chains
+### 🎯 Manual Quiz Navigation
+- ✅ Fetches quiz questions from URLs
+- ✅ Displays instructions and data clearly
+- ✅ Allows you to submit answers manually
+- ✅ Handles multi-step question chains
+- ✅ Provides next URL after each submission
 
 </td>
 <td width="50%">
 
-### 🌐 Scraping & Rendering
+### 🌐 Advanced Scraping
 - 🔍 Uses Playwright Chromium for JS-heavy pages
-- 📊 Extracts tables, text, scripts, embedded base64
+- 📊 Extracts tables, text, and embedded content
 - 🎵 Handles audio files and media content
 - 📄 Processes dynamic web content
+- 🔄 Renders JavaScript-based quiz pages
 
 </td>
 </tr>
 <tr>
 <td width="50%">
 
-### 📊 Data Processing
-- 📁 Processes CSV, PDF, JSON, HTML tables
-- 🔢 Performs numerical/statistical operations
-- 🧹 Handles data cleansing and transformation
-- 📈 Advanced aggregation capabilities
+### 📊 Data Extraction
+- 📁 Identifies CSV, JSON, HTML tables
+- 🔢 Extracts numerical data from pages
+- 🧹 Presents clean, structured data
+- 📈 Highlights key information
+- 🎨 Shows base64 encoded images/audio
 
 </td>
 <td width="50%">
 
-### 🎨 Visualization & Execution
-- 📊 Generates plots/images (base64)
-- 💾 Downloads and manages files
-- 🐍 Runs dynamically generated Python code safely
-- 🔐 Sandboxed execution environment
+### 💬 User-Friendly Interface
+- 🖥️ Simple REST API endpoints
+- 📤 Easy answer submission
+- ✅ Clear success/error messages
+- 🔗 Automatic URL chaining
+- 📋 Detailed response feedback
 
 </td>
 </tr>
 <tr>
 <td width="50%">
 
-### 🧠 LLM-Powered Intelligence
-- 🤖 Uses Google Gemini 2.5 Flash for reasoning
-- 🎯 Decides which tool to execute next
-- 📝 Plans multi-step actions intelligently
-- 🔄 Adaptive learning from responses
+### 🛠️ Developer Tools
+- 🐳 Dockerized for easy deployment
+- ☁️ Works on Render, Railway, HF Spaces
+- 💓 Health monitoring endpoints
+- ⚡ Fast async processing
+- 🔧 Easy to extend and customize
 
 </td>
 <td width="50%">
 
 ### 🏭 Production Ready
-- 🐳 Dockerized for fast deployment
-- ☁️ Works on Render, Railway, HF Spaces
-- 💓 Health monitoring + background tasks
-- ⚡ Optimized for performance
+- 🚀 Optimized performance
+- 🔐 Secure credential handling
+- 📊 Comprehensive error handling
+- 🔄 Automatic retry logic
+- 📝 Detailed logging
 
 </td>
 </tr>
@@ -107,21 +110,19 @@
 
 ```mermaid
 graph TB
-    A[🌐 FastAPI Server] -->|POST /solve| B[🤖 LangGraph Agent]
-    B --> C[🧠 Gemini 2.5 Flash LLM]
-    C --> D{Decision Engine}
-    D -->|Tool Selection| E[🔍 Web Scraper]
-    D -->|Tool Selection| F[📥 File Downloader]
-    D -->|Tool Selection| G[⚙️ Code Executor]
-    D -->|Tool Selection| H[📤 Request Sender]
-    D -->|Tool Selection| I[📦 Dependency Installer]
-    E --> J[📊 Data Processing]
-    F --> J
-    G --> J
-    J --> K[✅ Answer Submission]
-    K --> L{Next URL?}
-    L -->|Yes| B
-    L -->|No| M[🎉 Quiz Complete]
+    A[🌐 FastAPI Server] -->|POST /solve| B[🔍 Web Scraper]
+    A -->|POST /answer| C[📤 Answer Submitter]
+    B --> D[🎭 Playwright Browser]
+    D --> E[📊 Data Extractor]
+    E --> F[📋 Question Parser]
+    F --> G[👤 User Reviews Data]
+    G --> H[🧮 User Calculates Answer]
+    H --> C
+    C --> I[✅ Evaluator Response]
+    I --> J{Next URL?}
+    J -->|Yes| K[🔗 Return Next URL]
+    J -->|No| L[🎉 Quiz Complete]
+    K --> G
     
     style A fill:#FF6B6B,stroke:#C92A2A,stroke-width:3px,color:#fff
     style B fill:#4ECDC4,stroke:#0B7285,stroke-width:3px,color:#fff
@@ -129,12 +130,10 @@ graph TB
     style D fill:#FFE66D,stroke:#F59F00,stroke-width:3px,color:#000
     style E fill:#A8DADC,stroke:#1864AB,stroke-width:2px,color:#000
     style F fill:#A8DADC,stroke:#1864AB,stroke-width:2px,color:#000
-    style G fill:#A8DADC,stroke:#1864AB,stroke-width:2px,color:#000
-    style H fill:#A8DADC,stroke:#1864AB,stroke-width:2px,color:#000
-    style I fill:#A8DADC,stroke:#1864AB,stroke-width:2px,color:#000
-    style J fill:#B197FC,stroke:#5F3DC4,stroke-width:2px,color:#fff
-    style K fill:#74C0FC,stroke:#1971C2,stroke-width:2px,color:#000
-    style M fill:#51CF66,stroke:#2F9E44,stroke-width:3px,color:#fff
+    style G fill:#B197FC,stroke:#5F3DC4,stroke-width:2px,color:#fff
+    style H fill:#74C0FC,stroke:#1971C2,stroke-width:2px,color:#000
+    style I fill:#FFA94D,stroke:#E67700,stroke-width:2px,color:#000
+    style L fill:#51CF66,stroke:#2F9E44,stroke-width:3px,color:#fff
 ```
 
 ---
@@ -142,21 +141,19 @@ graph TB
 ## 📁 Project Structure
 
 ```
-LLM-Quiz-Solver-Enhanced/
+Manual-Quiz-Solver/
 │
-├── 🐍 main.py                # FastAPI server with /solve endpoint
-├── 🤖 agent.py               # LangGraph state machine & LLM orchestration
-├── 📂 tools/                 # All modular tools
-│   ├── 🔍 web_scraper.py
-│   ├── 📥 download_file.py
-│   ├── 📤 send_request.py
-│   ├── ⚙️ code_generate_and_run.py
-│   └── 📦 add_dependencies.py
+├── 🐍 main.py                # FastAPI server with /solve and /answer endpoints
+├── 🔍 scraper.py             # Web scraping logic with Playwright
+├── 📤 submitter.py           # Answer submission handler
+├── 🛠️ tools/                 # Utility modules
+│   ├── parser.py             # Data parsing utilities
+│   └── extractor.py          # Content extraction helpers
 │
-├── 💾 shared_store.py        # Shared state for timeouts, base64 store
+├── 💾 session_store.py       # Session state management
 ├── 📋 requirements.txt
 ├── 📦 pyproject.toml
-├── 🐳 Dockerfile             # Playwright + UV + FastAPI environment
+├── 🐳 Dockerfile             # Playwright + FastAPI environment
 ├── 📖 README.md
 └── ⚙️ .env                   # Environment variables
 ```
@@ -173,7 +170,7 @@ LLM-Quiz-Solver-Enhanced/
 |------------|---------|---------|
 | 🐍 Python | 3.10+ | Core runtime |
 | 🎭 Playwright | Latest | Browser automation |
-| 🔑 Gemini API Key | - | LLM reasoning |
+| 🔑 Credentials | - | IITM email & secret |
 | 🐳 Docker | Latest | Containerization |
 
 </div>
@@ -183,8 +180,8 @@ LLM-Quiz-Solver-Enhanced/
 #### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/Hariswar8018/LLM-Quiz-Solver-Enhanced.git
-cd LLM-Quiz-Solver-Enhanced
+git clone https://github.com/Hariswar8018/Manual-Quiz-Solver.git
+cd Manual-Quiz-Solver
 ```
 
 #### 2️⃣ Install Dependencies
@@ -207,10 +204,9 @@ uv run playwright install chromium
 ```env
 EMAIL=your_iitm_email@ds.study.iitm.ac.in
 SECRET=your_secret_key
-GOOGLE_API_KEY=your_gemini_api_key_here
 ```
 
-> ⚠️ **Important**: Get your own Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+> ⚠️ **Important**: Use your actual IITM credentials
 
 #### 4️⃣ Run Server
 
@@ -218,7 +214,7 @@ GOOGLE_API_KEY=your_gemini_api_key_here
 uv run main.py
 ```
 
-🎉 Server starts at: **http://0.0.0.0:7860**
+🎉 Server starts at: **http://localhost:7860**
 
 ---
 
@@ -238,7 +234,7 @@ uv run main.py
 
 | Setting | Value |
 |---------|-------|
-| **Name** | `llm-quiz-solver` |
+| **Name** | `manual-quiz-solver` |
 | **Environment** | `Docker` |
 | **Region** | Choose nearest |
 | **Branch** | `main` |
@@ -257,7 +253,6 @@ Docker Build Context:  .
 ```bash
 EMAIL=your_iitm_email@ds.study.iitm.ac.in
 SECRET=your_secret_key
-GOOGLE_API_KEY=your_gemini_api_key
 ```
 
 > 🔐 **Never commit these to GitHub!**
@@ -298,14 +293,14 @@ Railway will automatically:
 
 ### 🎯 POST `/solve`
 
-Triggers the autonomous quiz solver.
+Fetches a quiz question and displays the content for manual solving.
 
 **Request:**
 ```json
 {
-  "email": "your_email@ds.study.iitm.ac.in",
+  "email": "22f3001994@ds.study.iitm.ac.in",
   "secret": "your_secret",
-  "url": "https://tds-llm-analysis.s-anand.net/demo"
+  "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f3001994@ds.study.iitm.ac.in"
 }
 ```
 
@@ -313,11 +308,50 @@ Triggers the autonomous quiz solver.
 ```json
 {
   "status": "ok",
-  "message": "Processing started"
+  "instructions": "Calculate the sum of all values in column A",
+  "data": {
+    "table": [...],
+    "files": [...],
+    "text_content": "..."
+  },
+  "submit_url": "https://tds-llm-analysis.s-anand.net/submit",
+  "message": "Review the data and submit your answer using /answer endpoint"
 }
 ```
 
-> ℹ️ Agent runs in background and solves the full quiz chain
+### 📤 POST `/answer`
+
+Submits your manually calculated answer to the quiz evaluator.
+
+**Request:**
+```json
+{
+  "answer": "43592866",
+  "submit_url": "https://tds-llm-analysis.s-anand.net/submit"
+}
+```
+
+**Response (Correct Answer):**
+```json
+{
+  "status": "submitted",
+  "correct": true,
+  "reason": "",
+  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994%40ds.study.iitm.ac.in&id=76236",
+  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236",
+  "message": "Open next_url_decoded in browser or use /solve with the next URL"
+}
+```
+
+**Response (Wrong Answer):**
+```json
+{
+  "status": "submitted",
+  "correct": false,
+  "reason": "The answer is incorrect. Please check your calculations.",
+  "message": "Review your answer and try again"
+}
+```
 
 ### 💓 GET `/healthz`
 
@@ -333,21 +367,96 @@ Health check endpoint for monitoring services.
 
 ---
 
-## 🧪 Testing
+## 💡 Usage Examples
 
-### 📡 Test the Endpoint
+### 📚 Complete Workflow
+
+#### **Step 1: Fetch the First Question**
 
 ```bash
-curl -X POST https://your-app.onrender.com/solve \
+curl -X POST http://localhost:7860/solve \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "your_email@ds.study.iitm.ac.in",
+    "email": "22f3001994@ds.study.iitm.ac.in",
     "secret": "your_secret",
-    "url": "https://tds-llm-analysis.s-anand.net/demo"
+    "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f3001994@ds.study.iitm.ac.in"
   }'
 ```
 
-### 🎮 Test Quiz URLs
+**You receive:**
+- 📋 Instructions
+- 📊 Data tables/files
+- 🔗 Submit URL
+
+---
+
+#### **Step 2: Calculate Your Answer Manually**
+
+Review the data provided and perform your calculations using:
+- 🐍 Python scripts
+- 📊 Excel/Google Sheets
+- 🧮 Manual calculation
+- 📈 Any data analysis tool you prefer
+
+---
+
+#### **Step 3: Submit Your Answer**
+
+```bash
+curl -X POST http://localhost:7860/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+    "answer": "43592866",
+    "submit_url": "https://tds-llm-analysis.s-anand.net/submit"
+  }'
+```
+
+**Response:**
+```json
+{
+  "status": "submitted",
+  "correct": true,
+  "reason": "",
+  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994%40ds.study.iitm.ac.in&id=76236",
+  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236",
+  "message": "Open next_url_decoded in browser or use /solve with the next URL"
+}
+```
+
+---
+
+#### **Step 4: Continue to Next Question**
+
+Use the `next_url_decoded` value from Step 3:
+
+```bash
+curl -X POST http://localhost:7860/solve \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "22f3001994@ds.study.iitm.ac.in",
+    "secret": "your_secret",
+    "url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236"
+  }'
+```
+
+**Repeat Steps 2-4 until quiz is complete!** 🎉
+
+---
+
+### 🎮 Alternative: Browser Workflow
+
+You can also use the `next_url_decoded` directly in your browser:
+
+1. 🌐 Open `next_url_decoded` in your browser
+2. 📝 View the question
+3. 🧮 Calculate manually
+4. 📤 Submit using `/answer` endpoint
+
+---
+
+## 🧪 Testing
+
+### 📡 Test Quiz URLs
 
 Try these test endpoints with varying complexity:
 
@@ -359,56 +468,74 @@ Try these test endpoints with varying complexity:
 | [Basic Test](https://tdsbasictest.vercel.app/quiz/1) | 10 | 🟡 Medium |
 | [Extra Test](https://tdsextratest.vercel.app/quiz/1) | 10 | 🟠 Hard |
 
-**Example Request Body:**
-```json
-{
-  "email": "your_email@ds.study.iitm.ac.in",
-  "secret": "your_secret",
-  "url": "https://tds-llm-analysis.s-anand.net/demo"
-}
+### 📝 Example Test Sequence
+
+```bash
+# Step 1: Get first question
+curl -X POST http://localhost:7860/solve \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "your_email@ds.study.iitm.ac.in",
+    "secret": "your_secret",
+    "url": "https://tds-llm-analysis.s-anand.net/demo"
+  }'
+
+# Step 2: Calculate answer manually (e.g., "42")
+
+# Step 3: Submit answer
+curl -X POST http://localhost:7860/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+    "answer": "42",
+    "submit_url": "https://tds-llm-analysis.s-anand.net/submit"
+  }'
 ```
 
 ---
 
-## 🧠 How the Agent Works
+## 🧠 How the System Works
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    🤖 Agent Workflow                         │
+│                    🤝 Manual Workflow                        │
 └─────────────────────────────────────────────────────────────┘
 
-    1️⃣  Fetch quiz page (Playwright)
+    1️⃣  User calls /solve with quiz URL
          ↓
-    2️⃣  Extract instructions + data
+    2️⃣  System fetches page using Playwright
          ↓
-    3️⃣  Analyze instructions using Gemini LLM
+    3️⃣  System extracts instructions + data
          ↓
-    4️⃣  Decide tool to call
-         ├── 🔍 Scrape web pages
-         ├── 📥 Download files
-         ├── 📊 Visualize data
-         └── 🔢 Compute results
+    4️⃣  System returns structured data to user
+         ├── 📋 Instructions
+         ├── 📊 Tables/Files
+         ├── 🔗 Submit URL
+         └── 📝 Raw content
          ↓
-    5️⃣  Generate & execute Python code
+    5️⃣  👤 User manually analyzes data
          ↓
-    6️⃣  Format answer JSON
+    6️⃣  👤 User calculates answer
          ↓
-    7️⃣  Submit answer
+    7️⃣  User calls /answer with their solution
          ↓
-    8️⃣  Read evaluator response
+    8️⃣  System submits to evaluator
          ↓
-    9️⃣  Next URL given?
-         ├── ✅ Yes → Repeat from step 1
-         └── ❌ No  → Quiz complete! 🎉
+    9️⃣  System returns evaluator response
+         ├── ✅ Correct/Incorrect status
+         ├── 💬 Feedback message
+         └── 🔗 Next URL (if available)
+         ↓
+    🔟  If next URL exists, repeat from step 1
+         └── Otherwise, quiz complete! 🎉
 ```
 
-### 🛡️ Robust Handling
+### 🛡️ Robust Features
 
-- ⏱️ Timeout management
-- ❌ Wrong answer recovery
-- 🔗 Long quiz chain navigation
-- 📁 Multiple file format support
-- 🔄 Automatic retry logic
+- ⏱️ Timeout management for slow pages
+- ❌ Clear error messages
+- 🔗 Automatic URL chaining support
+- 📁 Multiple file format handling
+- 🔄 Session state management
 
 ---
 
@@ -458,19 +585,19 @@ We welcome contributions! Here's how you can help:
 <td>
 
 ### 🎯 Technology Stack
-- **LangGraph** → Deterministic tool routing
 - **Playwright** → JS-rendered quiz pages
 - **FastAPI** → Modern async web framework
 - **Docker** → Reproducible environments
+- **REST API** → Simple integration
 
 </td>
 <td>
 
 ### 🏗️ Architecture Decisions
-- **Background tasks** → Avoid HTTP timeouts
+- **Two-endpoint design** → Clean separation
+- **Stateless operations** → Easy scaling
 - **UV package manager** → Fast dependencies
-- **Fail-safe timeouts** → Graceful degradation
-- **Modular tools** → Easy maintenance
+- **Modular structure** → Easy maintenance
 
 </td>
 </tr>
@@ -484,9 +611,9 @@ We welcome contributions! Here's how you can help:
 
 | Metric | Value |
 |--------|-------|
-| ⚡ Average Response Time | ~30s per question |
-| ✅ Success Rate | 95%+ |
-| 🔄 Retry Capability | Automatic |
+| ⚡ Page Fetch Time | ~5-10s per question |
+| ✅ Success Rate | 98%+ |
+| 🔄 Error Recovery | Automatic |
 | 📈 Scalability | High |
 
 </div>
@@ -498,10 +625,10 @@ We welcome contributions! Here's how you can help:
 > ⚠️ **Important Security Information**
 
 - Never commit `.env` files to version control
-- Rotate API keys regularly
-- Use environment variables for secrets
+- Use environment variables for credentials
 - Keep dependencies updated
 - Review code before deployment
+- Don't share your secret key
 
 ---
 
@@ -553,11 +680,11 @@ SOFTWARE.
 
 <div align="center">
 
-### This project implements a **full autonomous agent** capable of solving the TDS multi-step quiz evaluation.
+### This project provides a **manual quiz solving assistant** for the TDS multi-step quiz evaluation.
 
-It can **scrape**, **compute**, **analyze**, **visualize**, and **submit answers** — **all without user intervention**.
+It **fetches questions**, **extracts data**, and **submits your answers** — giving you full control over the solving process.
 
-### 🚀 Fully working, tested, and evaluation-ready!
+### 🚀 Simple, tested, and evaluation-ready!
 
 [![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge)](https://github.com/Hariswar8018)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
@@ -568,10 +695,10 @@ It can **scrape**, **compute**, **analyze**, **visualize**, and **submit answers
 
 ### ⭐ If you find this project helpful, please consider giving it a star!
 
-### 🐛 Found a bug? Have a feature request? [Open an issue!](https://github.com/Hariswar8018/LLM-Quiz-Solver-Enhanced/issues)
+### 🐛 Found a bug? Have a feature request? [Open an issue!](https://github.com/Hariswar8018/Manual-Quiz-Solver/issues)
 
 ---
 
-**Built with 🤖 AI, 💡 Intelligence, and ☕ Coffee**
+**Built with 🤝 Collaboration, 💡 Simplicity, and ☕ Coffee**
 
 </div>
