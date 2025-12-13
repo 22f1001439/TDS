@@ -1,22 +1,6 @@
 # 🎯 Manual Quiz Solver – Interactive Multi-Step Quiz Assistant for IITM TDS Project
 
-<div align="center">
-
-![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
-<img src="https://github.com/user-attachments/assets/3ac9dd9c-2581-404c-ba16-98295a054008" width="100%">
-
 ### 🤝 An interactive manual quiz solver that helps you complete the **IIT Madras TDS: Tools in Data Science – LLM Analysis Quiz Project**
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayusman-samasi/)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hariswar8018)
-
-</div>
-
----
 
 ## 📋 Table of Contents
 
@@ -177,12 +161,6 @@ Manual-Quiz-Solver/
 
 ### 🛠 Local Development
 
-#### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/Hariswar8018/Manual-Quiz-Solver.git
-cd Manual-Quiz-Solver
-```
 
 #### 2️⃣ Install Dependencies
 
@@ -298,9 +276,9 @@ Fetches a quiz question and displays the content for manual solving.
 **Request:**
 ```json
 {
-  "email": "22f3001994@ds.study.iitm.ac.in",
+  "email": "22f1001439@ds.study.iitm.ac.in",
   "secret": "your_secret",
-  "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f3001994@ds.study.iitm.ac.in"
+  "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f1001439@ds.study.iitm.ac.in"
 }
 ```
 
@@ -337,8 +315,8 @@ Submits your manually calculated answer to the quiz evaluator.
   "status": "submitted",
   "correct": true,
   "reason": "",
-  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994%40ds.study.iitm.ac.in&id=76236",
-  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236",
+  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f1001439%40ds.study.iitm.ac.in&id=76236",
+  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f1001439@ds.study.iitm.ac.in&id=76236",
   "message": "Open next_url_decoded in browser or use /solve with the next URL"
 }
 ```
@@ -377,9 +355,9 @@ Health check endpoint for monitoring services.
 curl -X POST http://localhost:7860/solve \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "22f3001994@ds.study.iitm.ac.in",
+    "email": "22f1001439@ds.study.iitm.ac.in",
     "secret": "your_secret",
-    "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f3001994@ds.study.iitm.ac.in"
+    "url": "https://tds-llm-analysis.s-anand.net/demo2?email=22f10014329@ds.study.iitm.ac.in"
   }'
 ```
 
@@ -417,8 +395,8 @@ curl -X POST http://localhost:7860/answer \
   "status": "submitted",
   "correct": true,
   "reason": "",
-  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994%40ds.study.iitm.ac.in&id=76236",
-  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236",
+  "next_url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f1001439%40ds.study.iitm.ac.in&id=76236",
+  "next_url_decoded": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f1001439@ds.study.iitm.ac.in&id=76236",
   "message": "Open next_url_decoded in browser or use /solve with the next URL"
 }
 ```
@@ -433,9 +411,9 @@ Use the `next_url_decoded` value from Step 3:
 curl -X POST http://localhost:7860/solve \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "22f3001994@ds.study.iitm.ac.in",
+    "email": "22f1001439@ds.study.iitm.ac.in",
     "secret": "your_secret",
-    "url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f3001994@ds.study.iitm.ac.in&id=76236"
+    "url": "https://tds-llm-analysis.s-anand.net/demo2-checksum?email=22f1001439@ds.study.iitm.ac.in&id=76236"
   }'
 ```
 
@@ -637,7 +615,7 @@ We welcome contributions! Here's how you can help:
 ```
 MIT License
 
-Copyright (c) 2025 Ayusman Samasi (Hariswar)
+Copyright (c) 2025 Affan Baraskar
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -660,22 +638,6 @@ SOFTWARE.
 
 ---
 
-## 👤 Author
-
-<div align="center">
-
-### **Ayusman Samasi (Hariswar)**
-
-🎓 **IIT Madras** — Tools in Data Science (TDS) Project 2025
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ayusman-samasi/)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-100000?style=for-the-badge&logo=github)](https://github.com/Hariswar8018)
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hariswar8018@gmail.com)
-
-</div>
-
----
-
 ## 🎉 Summary
 
 <div align="center">
@@ -686,16 +648,8 @@ It **fetches questions**, **extracts data**, and **submits your answers** — gi
 
 ### 🚀 Simple, tested, and evaluation-ready!
 
-[![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge)](https://github.com/Hariswar8018)
-[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker)](https://www.docker.com/)
-
----
-
 ### ⭐ If you find this project helpful, please consider giving it a star!
 
-### 🐛 Found a bug? Have a feature request? [Open an issue!](https://github.com/Hariswar8018/Manual-Quiz-Solver/issues)
 
 ---
 
